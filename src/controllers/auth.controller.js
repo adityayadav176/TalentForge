@@ -168,11 +168,13 @@ const logout = async (req, res) => {
         }
 
         res.clearCookie("token", {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "none",
-            path: "/"
-        });
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production"
+        ? "none"
+        : "lax",
+    path: "/"
+});
 
         return res.status(200).json({
             success: true,
@@ -196,26 +198,38 @@ const logout = async (req, res) => {
  * @access protected
  */
 
-const getMe = async(req, res) => {
-    const user = await User.findById(req.user._id);
 
-    if(!user) {
-        return res.status(404).json({
-            success: false,
-            message: "User Not Found"
-        })
-    }
+const getMe = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
 
-    return res.status(200).json({
-        message: "User Found SuccessFully",
-        user: {
-            id: user._id,
-            username: user.username,
-            email: user.email
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User Not Found"
+            });
         }
-    })
-}
 
+        return res.status(200).json({
+            success: true,
+            message: "User Found Successfully",
+            user: {
+                id: user._id,
+                name: user.name,
+                username: user.username,
+                email: user.email
+            }
+        });
+
+    } catch (error) {
+        console.error("GetMe Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        });
+    }
+};
 
 
 export {
