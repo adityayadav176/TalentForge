@@ -2,7 +2,7 @@ import express from "express";
 import AuthRouter from "./routes/auth.route.js"
 import cookieParser from "cookie-parser";
 import cors from "cors"
-
+import InterviewRouter from "./routes/interview.routes.js"
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
@@ -12,5 +12,5 @@ app.use(cors({
 }))
 
 app.use("/api/auth", AuthRouter);
-
+app.use("/api/interview", InterviewRouter);
 export {app};

@@ -1,7 +1,7 @@
+configDotenv();
 import {app} from "./src/index.js"
 import {configDotenv} from "dotenv";
 import { connectToMongo } from "./src/config/db.js";
-configDotenv();
 
 const port = process.env.PORT;
 
