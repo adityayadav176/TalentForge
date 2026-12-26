@@ -6,5 +6,5 @@ import  upload  from '../middlewares/multer.middleware.js';
 const router = Router()
 router.post("/", authUser, upload.single("resume"), generateReport);
 router.get("/report/:interviewId", authUser, getInterviewReportById)
-router.get("/reports/interview", authUser, getAllInterview)
+router.get("/reports", authUser, getAllInterview);
 export default router;
