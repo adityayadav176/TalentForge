@@ -120,6 +120,7 @@ export const InterviewReportSchema = z.object({
         .describe(
             "A structured 14-day interview preparation roadmap covering technical fundamentals, job-specific skills, identified skill gaps, coding practice, and interview preparation in a logical learning sequence"
         ),
+        title: z.string().describe("The title of the job for which the interview report is generated")
 });
 
 function buildJsonSchema() {

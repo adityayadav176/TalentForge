@@ -76,7 +76,7 @@ const interviewReport = new Schema({
     resume: {
         type: String,   
     },
-    selfDesciption: {
+    selfDescription: {
         type: String,
     },
     matchScore: {
@@ -91,6 +91,10 @@ const interviewReport = new Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
+    },
+    title: {
+        type: String,
+        required: [true, "Job title is required"]
     }
 }, {timestamps: true});
 

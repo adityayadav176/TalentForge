@@ -53,3 +53,40 @@ export const generateReport = async (req, res) => {
         }
     }
 };
+
+export const getInterviewReportById = async(req, res) => {
+    const {interviewId} = req.params;
+
+    const Report = await InterviewReport.findOne({
+        _id: interviewId,
+        user: req.user.id
+    })
+
+    if(!Report) {
+        return res.status(404).json({
+            message: "Interview report not Found"
+        })
+    }
+
+    res.status(200).json({
+        message: "Interview report fetched successfully",
+        Report,
+    })
+}
+
+export const getAllInterview = async(req, res) => {
+    const Reports = await InterviewReport.find({
+        user: req.user.id,
+    }).sort({createdAt: -1}).select("-jobDescription -selfDesciption -resume");
+
+    if(!Reports) {
+        return res.status(404).json({
+            message: "Interview reports not Found"
+        })
+    }
+
+    res.status(200).json({
+        message: "Interview reports fetched successfully",
+        Reports,
+    })
+}
