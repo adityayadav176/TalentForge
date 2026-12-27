@@ -1,12 +1,14 @@
-import mongoose from "mongoose"
+
+import mongoose from "mongoose";
 
 async function connectToMongo() {
     try {
-        mongoose.connect(process.env.MONGO_URI);
-        console.log("Connected to Db Successfully");
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("Connected to DB Successfully");
     } catch (error) {
-        console.log("Failed to connected to DB");
+        console.error("Failed to connect to DB:", error.message);
+        throw error;
     }
 }
 
-export {connectToMongo};
+export { connectToMongo };
