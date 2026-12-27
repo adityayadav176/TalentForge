@@ -3,6 +3,7 @@ import AuthRouter from "./routes/auth.route.js"
 import cookieParser from "cookie-parser";
 import cors from "cors"
 import InterviewRouter from "./routes/interview.routes.js"
+import CreditRoute from "./routes/rateLimiter.route.js"
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
@@ -17,6 +18,7 @@ app.get("/health", (req, res) => {
         message: "TalentForge backend is running"
     });
 });
+app.use("/api/limit", CreditRoute)
 app.use("/api/auth", AuthRouter);
 app.use("/api/interview", InterviewRouter);
 export {app};
