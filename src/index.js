@@ -11,6 +11,12 @@ app.use(cors({
     credentials: true
 }))
 
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "TalentForge backend is running"
+    });
+});
 app.use("/api/auth", AuthRouter);
 app.use("/api/interview", InterviewRouter);
 export {app};
